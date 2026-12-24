@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصحف والتلاوات | MAS</title>
+<meta name="description" content="المصحف كامل بالرسم العثماني، ١١٤ سورة، تلاوات لقارئ تختاره، سورة كاملة أو آية بآية، بحث في نص القرآن، وأذكار. تصميم عربي أسود وذهبي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307070a'/%3E%3Cpath d='M32 6l7.6 18.4L58 32l-18.4 7.6L32 58l-7.6-18.4L6 32l18.4-7.6z' fill='%23d4af37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0b0b10; --panel:#0f0f16; --panel2:#13131c;
+  --gold:#d4af37; --gold-l:#f2dc96; --gold-d:#8a6d1f;
+  --text:#efe9dc; --muted:#a89e8a; --line:rgba(212,175,55,.22); --line2:rgba(212,175,55,.38);
+  --fs:30px; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  padding-bottom:132px;min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='.8' opacity='.13'%3E%3Cpath d='M80 8 152 80 80 152 8 80z'/%3E%3Cpath d='M80 30 130 80 80 130 30 80z'/%3E%3Cpath d='M0 0 80 80M160 0 80 80M0 160 80 80M160 160 80 80'/%3E%3Ccircle cx='80' cy='80' r='10'/%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1200px 600px at 50% -10%,rgba(212,175,55,.10),transparent 70%),
+             radial-gradient(900px 500px at 100% 100%,rgba(212,175,55,.06),transparent 70%);
+}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:rgba(212,175,55,.32)}
+
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:60;height:66px;display:flex;align-items:center;gap:18px;
+  padding:0 20px;background:rgba(7,7,10,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .mark{width:34px;height:34px;flex:0 0 34px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .t1{
+  font-family:'Amiri',serif;font-size:21px;font-weight:700;letter-spacing:.2px;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,#9c7c22);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.brand .t2{font-size:11.5px;color:var(--muted);letter-spacing:1.6px;white-space:nowrap}
+.nav{display:flex;gap:6px;margin-inline-start:auto}
+.nav a{
+  padding:9px 16px;border-radius:999px;font-size:15px;color:#cfc7b6;
+  border:1px solid transparent;transition:.18s;white-space:nowrap;
+}
+.nav a:hover{color:var(--gold-l);background:rgba(212,175,55,.07)}
+.nav a.active{color:#120f05;background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold);font-weight:600}
+.burger{
+  display:none;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);
+  color:var(--gold-l);border-radius:10px;padding:8px 12px;font-size:14px;
+}
+
+/* ===== layout ===== */
+.layout{
+  position:relative;z-index:1;max-width:1560px;margin:0 auto;padding:22px 20px 10px;
+  display:grid;grid-template-columns:322px minmax(0,1fr);gap:22px;align-items:start;
+}
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius)}
+.sidebar{position:sticky;top:88px;max-height:calc(100vh - 232px);display:flex;flex-direction:column;overflow:hidden}
+.side-head{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.side-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.side-title h2{margin:0;font-family:'Amiri',serif;font-size:19px;color:var(--gold-l);font-weight:700}
+.side-title span{font-size:12px;color:var(--muted)}
+.side-search{
+  width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+  background:#0a0a0f;color:var(--text);outline:none;font-size:14px;
+}
+.side-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+.surah-list{overflow-y:auto;padding:6px;margin:0;list-style:none;scrollbar-width:thin;scrollbar-color:var(--gold-d) transparent}
+.surah-list::-webkit-scrollbar{width:8px}
+.surah-list::-webkit-scrollbar-thumb{background:#3a2f12;border-radius:8px}
+.surah-item{
+  display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;width:100%;
+  padding:9px 10px;border-radius:10px;background:transparent;border:1px solid transparent;
+  text-align:right;transition:.15s;
+}
+.surah-item:hover{background:rgba(212,175,55,.07);border-color:var(--line)}
+.surah-item.active{background:rgba(212,175,55,.13);border-color:var(--line2)}
+.surah-item .num{
+  display:grid;place-items:center;width:34px;height:34px;font-size:13px;color:var(--gold-l);
+  border:1px solid var(--line2);border-radius:9px;transform:rotate(45deg);background:rgba(212,175,55,.05);
+}
+.surah-item .num b{transform:rotate(-45deg);font-weight:600;font-size:12.5px}
+.surah-item .nm{font-family:'Amiri',serif;font-size:17px;color:#f3ecdd;line-height:1.3}
+.surah-item .mt{font-size:11px;color:var(--muted)}
+.surah-item.active .nm{color:var(--gold-l)}
+
+/* ===== view / mushaf ===== */
+.view{min-width:0}
+.mushaf-card{position:relative;padding:26px 30px 34px;overflow:hidden}
+.mushaf-card::before,.mushaf-card::after{
+  content:'';position:absolute;width:52px;height:52px;border:1px solid var(--line2);pointer-events:none;
+}
+.mushaf-card::before{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.mushaf-card::after{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 12px}
+.mushaf-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.mushaf-head h1{
+  margin:0;font-family:'Amiri',serif;font-size:30px;font-weight:700;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mushaf-head .sub{font-size:13px;color:var(--muted);margin-inline-start:auto;display:flex;gap:14px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.tbtn{
+  border:1px solid var(--line);background:rgba(212,175,55,.05);color:var(--gold-l);
+  border-radius:10px;padding:7px 13px;font-size:13.5px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{border-color:var(--gold);background:rgba(212,175,55,.14)}
+.tbtn.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#120f05;border-color:var(--gold);font-weight:600}
+.bismillah{
+  font-family:'Amiri Quran','Amiri',serif;text-align:center;font-size:calc(var(--fs) * .92);
+  color:var(--gold-l);margin:20px 0 6px;line-height:2;
+}
+.mushaf-text{
+  font-family:'Amiri Quran','Amiri',serif;font-size:var(--fs);line-height:2.25;
+  text-align:justify;text-align-last:center;color:#f7f1e4;word-spacing:.06em;
+}
+.ayah{border-radius:8px;padding:2px 1px;transition:background .2s;cursor:pointer}
+.ayah:hover{background:rgba(212,175,55,.09)}
+.ayah.cur{background:rgba(212,175,55,.16);box-shadow:inset 0 0 0 1px rgba(212,175,55,.35)}
+.ayah .badge{
+  display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .28em;margin:0 .22em;
+  font-family:'Cairo',sans-serif;font-size:.42em;font-weight:600;color:#0b0b10;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));border-radius:50%;vertical-align:middle;
+}
+.mushaf-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.loading{display:grid;place-items:center;padding:70px 0;color:var(--gold-l);font-size:15px;gap:14px}
+.spinner{width:34px;height:34px;border-radius:50%;border:2px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:rgba(180,60,60,.1);border:1px solid rgba(220,90,90,.4);color:#f0c0c0;padding:16px 18px;border-radius:12px;margin:18px 0;font-size:14px}
+
+/* ===== reciters ===== */
+.page-head{margin:4px 0 20px}
+.page-head h1{margin:0 0 6px;font-family:'Amiri',serif;font-size:30px;color:var(--gold-l)}
+.page-head p{margin:0;color:var(--muted);font-size:14.5px}
+.reciter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.reciter-card{
+  display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;
+  background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);transition:.18s;
+  text-align:right;width:100%;
+}
+.reciter-card:hover{border-color:var(--line2);background:linear-gradient(180deg,#15151f,var(--bg2));transform:translateY(-1px)}
+.reciter-card .av{
+  width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,rgba(212,175,55,.28),rgba(212,175,55,.06));
+  border:1px solid var(--line2);color:var(--gold-l);font-family:'Amiri',serif;font-size:19px;
+}
+.reciter-card .rc-n{font-family:'Amiri',serif;font-size:18px;color:#f4eedf}
+.reciter-card .rc-s{font-size:12px;color:var(--muted)}
+.reciter-card.sel{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.35) inset}
+
+/* ===== search ===== */
+.search-box{display:flex;gap:10px;margin-bottom:18px}
+.search-box input{
+  flex:1;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:#0a0a0f;
+  font-size:16px;outline:none;
+}
+.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+.search-box button{
+  padding:0 24px;border-radius:12px;border:1px solid var(--gold);font-weight:600;color:#120f05;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));
+}
+.search-meta{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.results{display:flex;flex-direction:column;gap:10px}
+.result{
+  display:block;width:100%;text-align:right;padding:14px 16px;border-radius:12px;
+  background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);transition:.15s;
+}
+.result:hover{border-color:var(--line2);background:linear-gradient(180deg,#15151f,var(--bg2))}
+.result .rk{font-size:12px;color:var(--gold);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.result .rk .skey{border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--gold-l)}
+.result .rt{font-family:'Amiri Quran','Amiri',serif;font-size:21px;line-height:2;color:#f7f1e4}
+.result mark{background:rgba(212,175,55,.32);color:#fff8e6;border-radius:3px;padding:0 1px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+/* ===== azkar ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(212,175,55,.04);
+  color:#cfc7b6;font-size:14px;
+}
+.tab.active{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#120f05;border-color:var(--gold);font-weight:600}
+.dhikr{
+  padding:18px 20px;border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);margin-bottom:12px;
+}
+.dhikr p{margin:0 0 12px;font-family:'Amiri',serif;font-size:21px;line-height:2.1;color:#f7f1e4}
+.dhikr .dh-foot{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.pill{border:1px solid var(--line2);color:var(--gold-l);border-radius:999px;padding:2px 11px;font-size:12px}
+.mini{background:transparent;border:1px solid var(--line);color:var(--gold-l);border-radius:8px;padding:5px 12px;font-size:12.5px}
+.mini:hover{border-color:var(--gold)}
+
+/* ===== player ===== */
+.player{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;align-items:center;gap:16px;
+  padding:12px 20px;background:rgba(9,9,13,.94);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line2);box-shadow:0 -12px 40px rgba(0,0,0,.55);
+}
+.p-main{display:flex;align-items:center;gap:12px}
+.p-play{
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#120f05;flex:0 0 52px;
+  box-shadow:0 6px 18px rgba(212,175,55,.25);transition:.15s;
+}
+.p-play:hover{transform:scale(1.04)}
+.p-play svg{width:22px;height:22px;fill:#120f05}
+.p-skip{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(212,175,55,.05);
+  color:var(--gold-l);display:grid;place-items:center;
+}
+.p-skip:hover{border-color:var(--gold)}
+.p-skip svg{width:16px;height:16px;fill:currentColor}
+.p-info{flex:1;min-width:0}
+.p-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.p-title .pt{font-family:'Amiri',serif;font-size:17px;color:var(--gold-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-title .pr{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-bar{height:5px;border-radius:99px;background:rgba(212,175,55,.14);margin-top:8px;overflow:hidden;cursor:pointer}
+.p-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:99px;transition:width .2s linear}
+.p-time{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+.p-ctrl{display:flex;align-items:center;gap:8px}
+.p-ctrl select{
+  background:#0c0c12;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;color:#e9e2d2;
+  max-width:200px;
+}
+.p-ctrl select:focus{outline:none;border-color:var(--gold)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:9px 12px;font-size:13px;color:#cfc7b6}
+.seg button.active{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#120f05;font-weight:600}
+.toast{
+  position:fixed;bottom:150px;inset-inline:0;margin:auto;width:max-content;max-width:88vw;z-index:90;
+  background:#14141d;border:1px solid var(--gold);color:var(--gold-l);padding:11px 20px;border-radius:12px;
+  font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:none}
+
+/* ===== footer ===== */
+.site-foot{
+  position:relative;z-index:1;max-width:1560px;margin:26px auto 0;padding:26px 22px 40px;
+  border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+}
+.site-foot h3{margin:0 0 10px;font-family:'Amiri',serif;font-size:19px;color:var(--gold-l)}
+.site-foot ul{margin:0;padding-inline-start:18px;line-height:2}
+.site-foot a{color:var(--gold);border-bottom:1px dotted rgba(212,175,55,.4)}
+.foot-note{margin-top:14px;font-size:12px;color:#8b8271}
+
+/* ===== mobile ===== */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:65;display:none}
+.scrim.show{display:block}
+@media (max-width:1024px){
+  .layout{grid-template-columns:1fr;padding:16px 14px 10px}
+  .burger{display:flex}
+  .nav{display:none}
+  .sidebar{
+    position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(86vw,340px);max-height:none;z-index:66;
+    border-radius:0;transform:translateX(102%);transition:transform .25s ease;padding-bottom:20px;
+  }
+  html[dir=rtl] .sidebar{transform:translateX(102%)}
+  .sidebar.open{transform:none}
+  .surah-list{max-height:none;flex:1}
+  .mushaf-card{padding:18px 16px 24px}
+  .mushaf-head h1{font-size:24px}
+  .mushaf-head .sub{width:100%;margin:0}
+  .tools{width:100%;margin:0;justify-content:space-between}
+  :root{--fs:26px}
+  .player{flex-wrap:wrap;padding:10px 12px;gap:10px}
+  .p-info{order:3;width:100%;flex:0 0 100%}
+  .p-ctrl{margin-inline-start:auto}
+  .p-ctrl select{max-width:132px;font-size:12.5px}
+  .p-play{width:46px;height:46px;flex:0 0 46px}
+  body{padding-bottom:170px}
+}
+@media (max-width:520px){
+  .brand .t2{display:none}
+  .brand .t1{font-size:18px}
+  .p-ctrl .seg button{padding:8px 9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="فتح قائمة السور">☰&nbsp;السور</button>
+  <a class="brand" href="#/surah/1" aria-label="المصحف والتلاوات">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2dc96"/><stop offset="1" stop-color="#b8912b"/>
+      </linearGradient></defs>
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#0b0b10" stroke="#d4af37" stroke-opacity=".55"/>
+      <path d="M32 9l6.7 16.3L55 32l-16.3 6.7L32 55l-6.7-16.3L9 32l16.3-6.7z" fill="url(#g1)"/>
+      <circle cx="32" cy="32" r="4.6" fill="#0b0b10"/>
+    </svg>
+    <span class="bt"><span class="t1">المصحف والتلاوات</span><span class="t2">MAS&nbsp;·&nbsp;قرآن كريم</span></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/surah/1" data-nav="mushaf">المصحف</a>
+    <a href="#/reciters" data-nav="reciters">القراء</a>
+    <a href="#/search" data-nav="search">البحث</a>
+    <a href="#/azkar" data-nav="azkar">أذكار</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar panel" id="sidebar">
+    <div class="side-head">
+      <div class="side-title"><h2>السور</h2><span>١١٤ سورة</span></div>
+      <input class="side-search" id="surahFilter" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في أسماء السور">
+    </div>
+    <ul class="surah-list" id="surahList"></ul>
+  </aside>
+  <main class="view" id="view"></main>
+</div>
+
+<div class="player" id="player">
+  <div class="p-main">
+    <button class="p-play" id="playBtn" aria-label="تشغيل / إيقاف"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="p-skip" id="prevBtn" aria-label="الآية السابقة"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm12 0v12l-9-6z"/></svg></button>
+    <button class="p-skip" id="nextBtn" aria-label="الآية التالية"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6l9 6-9 6z"/></svg></button>
+  </div>
+  <div class="p-info">
+    <div class="p-title"><span class="pt" id="pTitle">اختر سورة للاستماع</span><span class="pr" id="pReciter"></span></div>
+    <div class="p-bar" id="pBar" role="slider" aria-label="موضع التلاوة" tabindex="0"><i id="pFill"></i></div>
+    <div class="p-time"><span id="pCur">٠:٠٠</span><span id="pPos">—</span></div>
+  </div>
+  <div class="p-ctrl">
+    <div class="seg" id="modeSeg">
+      <button data-mode="surah" class="active" type="button">سورة كاملة</button>
+      <button data-mode="ayah" type="button">آية بآية</button>
+    </div>
+    <select id="reciterSel" aria-label="اختيار القارئ"></select>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <h3>المصادر</h3>
+  <ul>
+    <li>النص القرآني بالرسم العثماني: واجهة <a href="https://api.quran.com" target="_blank" rel="noopener">Quran.com API</a> (نص مشروع تنزيل / مصحف المدينة).</li>
+    <li>التلاوات: <a href="https://quranicaudio.com" target="_blank" rel="noopener">QuranicAudio.com</a> و<a href="https://verses.quran.com" target="_blank" rel="noopener">verses.quran.com</a> — سورة كاملة وآية بآية.</li>
+    <li>الأذكار: كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، عبر <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">hisnmuslim.com</a>.</li>
+    <li>الخطوط: Amiri وAmiri Quran وCairo من <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>.</li>
+  </ul>
+  <p class="foot-note">الموقع للقراءة والاستماع فقط، بدون إعلانات أو بيع. اللهم اجعله نافعًا.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const API = 'https://api.quran.com/api/v4';
+const CHAPTERS = [[1,"الفاتحة",7,"M",0],[2,"البقرة",286,"D",1],[3,"آل عمران",200,"D",1],[4,"النساء",176,"D",1],[5,"المائدة",120,"D",1],[6,"الأنعام",165,"M",1],[7,"الأعراف",206,"M",1],[8,"الأنفال",75,"D",1],[9,"التوبة",129,"D",0],[10,"يونس",109,"M",1],[11,"هود",123,"M",1],[12,"يوسف",111,"M",1],[13,"الرعد",43,"D",1],[14,"ابراهيم",52,"M",1],[15,"الحجر",99,"M",1],[16,"النحل",128,"M",1],[17,"الإسراء",111,"M",1],[18,"الكهف",110,"M",1],[19,"مريم",98,"M",1],[20,"طه",135,"M",1],[21,"الأنبياء",112,"M",1],[22,"الحج",78,"D",1],[23,"المؤمنون",118,"M",1],[24,"النور",64,"D",1],[25,"الفرقان",77,"M",1],[26,"الشعراء",227,"M",1],[27,"النمل",93,"M",1],[28,"القصص",88,"M",1],[29,"العنكبوت",69,"M",1],[30,"الروم",60,"M",1],[31,"لقمان",34,"M",1],[32,"السجدة",30,"M",1],[33,"الأحزاب",73,"D",1],[34,"سبإ",54,"M",1],[35,"فاطر",45,"M",1],[36,"يس",83,"M",1],[37,"الصافات",182,"M",1],[38,"ص",88,"M",1],[39,"الزمر",75,"M",1],[40,"غافر",85,"M",1],[41,"فصلت",54,"M",1],[42,"الشورى",53,"M",1],[43,"الزخرف",89,"M",1],[44,"الدخان",59,"M",1],[45,"الجاثية",37,"M",1],[46,"الأحقاف",35,"M",1],[47,"محمد",38,"D",1],[48,"الفتح",29,"D",1],[49,"الحجرات",18,"D",1],[50,"ق",45,"M",1],[51,"الذاريات",60,"M",1],[52,"الطور",49,"M",1],[53,"النجم",62,"M",1],[54,"القمر",55,"M",1],[55,"الرحمن",78,"D",1],[56,"الواقعة",96,"M",1],[57,"الحديد",29,"D",1],[58,"المجادلة",22,"D",1],[59,"الحشر",24,"D",1],[60,"الممتحنة",13,"D",1],[61,"الصف",14,"D",1],[62,"الجمعة",11,"D",1],[63,"المنافقون",11,"D",1],[64,"التغابن",18,"D",1],[65,"الطلاق",12,"D",1],[66,"التحريم",12,"D",1],[67,"الملك",30,"M",1],[68,"القلم",52,"M",1],[69,"الحاقة",52,"M",1],[70,"المعارج",44,"M",1],[71,"نوح",28,"M",1],[72,"الجن",28,"M",1],[73,"المزمل",20,"M",1],[74,"المدثر",56,"M",1],[75,"القيامة",40,"M",1],[76,"الانسان",31,"D",1],[77,"المرسلات",50,"M",1],[78,"النبإ",40,"M",1],[79,"النازعات",46,"M",1],[80,"عبس",42,"M",1],[81,"التكوير",29,"M",1],[82,"الإنفطار",19,"M",1],[83,"المطففين",36,"M",1],[84,"الإنشقاق",25,"M",1],[85,"البروج",22,"M",1],[86,"الطارق",17,"M",1],[87,"الأعلى",19,"M",1],[88,"الغاشية",26,"M",1],[89,"الفجر",30,"M",1],[90,"البلد",20,"M",1],[91,"الشمس",15,"M",1],[92,"الليل",21,"M",1],[93,"الضحى",11,"M",1],[94,"الشرح",8,"M",1],[95,"التين",8,"M",1],[96,"العلق",19,"M",1],[97,"القدر",5,"M",1],[98,"البينة",8,"D",1],[99,"الزلزلة",8,"D",1],[100,"العاديات",11,"M",1],[101,"القارعة",11,"M",1],[102,"التكاثر",8,"M",1],[103,"العصر",3,"M",1],[104,"الهمزة",9,"M",1],[105,"الفيل",5,"M",1],[106,"قريش",4,"M",1],[107,"الماعون",7,"M",1],[108,"الكوثر",3,"M",1],[109,"الكافرون",6,"M",1],[110,"النصر",3,"D",1],[111,"المسد",5,"M",1],[112,"الإخلاص",4,"M",1],[113,"الفلق",5,"M",1],[114,"الناس",6,"M",1]];
+const AZKAR = [{"id":27,"title":"أذكار الصباح والمساء","items":[{"t":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/75.mp3"},{"t":"بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾.  بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾.  بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ (ثلاثَ مرَّاتٍ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/76.mp3"},{"t":"((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي  هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]","r":1,"a":"https://www.hisnmuslim.com/audio/ar/77.mp3"},{"t":"((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]","r":1,"a":"https://www.hisnmuslim.com/audio/ar/78.mp3"},{"t":"((اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/79.mp3"},{"t":"((اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ)) (أربعَ مَرَّاتٍ).[ وإذا أمسى قال: اللَّهم إني أمسيت...]","r":4,"a":"https://www.hisnmuslim.com/audio/ar/80.mp3"},{"t":"((اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ)). [وإذا أمسى قال: اللَّهم ما أمسى بي...]","r":1,"a":"https://www.hisnmuslim.com/audio/ar/81.mp3"},{"t":"((اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ  إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ)) (ثلاثَ مرَّاتٍ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/82.mp3"},{"t":"((حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ)) (سَبْعَ مَرّاتٍ).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/83.mp3"},{"t":"((اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/84.mp3"},{"t":"((اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى  نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/85.mp3"},{"t":"((بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ)) (ثلاثَ مرَّاتٍ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/86.mp3"},{"t":"((رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً)) (ثلاثَ مرَّاتٍ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/87.mp3"},{"t":"((يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/88.mp3"},{"t":"((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ:فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ)). [وإذا أمسى قال: أمسينا وأمسى الملك للَّه ربّ العالمين اللَّهم إني أسألك خير هذه الليلة: فتحها، ونصرها، ونورها، وبركتها، وهداها، وأعوذ بك من شر ما فيها، وشر ما بعدها.]","r":1,"a":"https://www.hisnmuslim.com/audio/ar/89.mp3"},{"t":"((أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ)). [وإذا أمسى قال: أمسينا على فطرة الإسلام...]","r":1,"a":"https://www.hisnmuslim.com/audio/ar/90.mp3"},{"t":"((سُبْحَانَ اللَّهِ وَبِحَمْدِهِ)) (مائة مرَّةٍ).","r":100,"a":"https://www.hisnmuslim.com/audio/ar/91.mp3"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) (عشرَ مرَّات) ، أَوْ (مرَّةً واحدةً عندَ الكَسَلِ).","r":10,"a":"https://www.hisnmuslim.com/audio/ar/92.mp3"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) (مائةَ مرَّةٍ إذا أصبحَ).","r":100,"a":"https://www.hisnmuslim.com/audio/ar/93.mp3"},{"t":"((سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ)) (ثلاثَ مرَّاتٍ إذا أصبحَ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/94.mp3"},{"t":"((اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً)) (إذا أصبحَ).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/95.mp3"},{"t":"((أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ)) (مِائَةَ مَرَّةٍ فِي الْيَوْمِ).","r":100,"a":"https://www.hisnmuslim.com/audio/ar/96.mp3"},{"t":"((أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ)) (ثلاثَ مرَّاتٍ إذا أمسى).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/97.mp3"},{"t":"((اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ)) (عشرَ مرَّاتٍ).","r":10,"a":"https://www.hisnmuslim.com/audio/ar/98.mp3"}]},{"id":28,"title":"أذكار النوم","items":[{"t":"((يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾.  بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾.  بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ)) (يفعلُ ذلك ثلاثَ مرَّاتٍ).","r":3,"a":"https://www.hisnmuslim.com/audio/ar/99.mp3"},{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْـــــــــــدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/100.mp3"},{"t":"﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/101.mp3"},{"t":"((بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/102.mp3"},{"t":"((اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/103.mp3"},{"t":"((اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/104.mp3"},{"t":"((بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/105.mp3"},{"t":"((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/106.mp3"},{"t":"((اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَرَبَّ الأَرْضِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ، وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ. اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الآخِرُ فَلَيسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/107.mp3"},{"t":"((الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/108.mp3"},{"t":"((اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/109.mp3"},{"t":"((يَقْرَأُ ﴿الم﴾ تَنْزِيلَ السَّجْدَة ِ،  وَتَبَارَكَ الَّذي بِيَدِهِ الْمُلْكُ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/110.mp3"},{"t":"((اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/111.mp3"}]},{"id":1,"title":"أذكار الاستيقاظ من النوم","items":[{"t":"( الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ )","r":1,"a":"https://www.hisnmuslim.com/audio/ar/1.mp3"},{"t":"( لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَريكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ للَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكبَرُ، وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفرْ لِي ).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/2.mp3"},{"t":"( الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لي بِذِكْرِهِ )","r":1,"a":"https://www.hisnmuslim.com/audio/ar/3.mp3"},{"t":"﴿ إِنَّ فِي خَلْقِ السَّمَوَاتِ وَالأَرْضِ وَاخْتِلاَفِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لأُوْلِي الألْبَابِ * الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَاماً وَقُعُوداً وَعَلَىَ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَوَاتِ وَالأَرْضِ رَبَّنَا مَا خَلَقْتَ هَذا بَاطِلاً سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ* رَبَّنَا إِنَّكَ مَن تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ وَمَا لِلظَّالِمِينَ مِنْ أَنصَارٍ* رَّبَّنَا إِنَّنَا سَمِعْنَا مُنَادِياً يُنَادِي لِلإِيمَانِ أَنْ آمِنُواْ بِرَبِّكُمْ فَآمَنَّا رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الأبْرَارِ* رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَى رُسُلِكَ وَلاَ تُخْزِنَا يَوْمَ الْقِيَامَةِ إِنَّكَ لاَ تُخْلِفُ الْمِيعَادَ* فَاسْتَجَابَ لَهُمْ رَبُّهُمْ أَنِّي لاَ أُضِيعُ عَمَلَ عَامِلٍ مِّنكُم مِّن ذَكَرٍ أَوْ أُنثَى بَعْضُكُم مِّن بَعْضٍ فَالَّذِينَ هَاجَرُواْ وَأُخْرِجُواْ مِن دِيَارِهِمْ وَأُوذُواْ فِي سَبِيلِي وَقَاتَلُواْ وَقُتِلُواْ لأُكَفِّرَنَّ عَنْهُمْ سَيِّئَاتِهِمْ وَلأُدْخِلَنَّهُمْ جَنَّاتٍ تَجْرِي مِن تَحْتِهَا الأَنْهَارُ ثَوَاباً مِّن عِندِ اللَّهِ وَاللَّهُ عِندَهُ حُسْنُ الثَّوَابِ * لاَ يَغُرَّنَّكَ تَقَلُّبُ الَّذِينَ كَفَرُواْ فِي الْبِلاَدِ * مَتَاعٌ قَلِيلٌ ثُمَّ مَأْوَاهُمْ جَهَنَّمُ وَبِئْسَ الْمِهَادُ * لَكِنِ الَّذِينَ اتَّقَوْاْ رَبَّهُمْ لَهُمْ جَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الأَنْهَارُ خَالِدِينَ فِيهَا نُزُلاً مِّنْ عِندِ اللَّهِ وَمَا عِندَ اللَّهِ خَيْرٌ لِّلأَبْرَارِ * وَإِنَّ مِنْ أَهْلِ الْكِتَابِ لَمَن يُؤْمِنُ بِاللَّهِ وَمَا أُنزِلَ إِلَيْكُمْ وَمَآ أُنزِلَ إِلَيْهِمْ خَاشِعِينَ لِلَّهِ لاَ يَشْتَرُونَ بِآيَاتِ اللَّهِ ثَمَناً قَلِيلاً أُوْلَئِكَ لَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ إِنَّ اللَّهَ سَرِيعُ الْحِسَابِ*يَا أَيُّهَا الَّذِينَ آمَنُواْ اصْبِرُواْ وَصَابِرُواْ وَرَابِطُواْ وَاتَّقُواْ اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ﴾","r":1,"a":"https://www.hisnmuslim.com/audio/ar/4.mp3"}]},{"id":25,"title":"الأذكار بعد السلام من الصلاة","items":[{"t":"((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/66.mp3"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ [ثلاثاً]، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/67.mp3"},{"t":"((لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/68.mp3"},{"t":"((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).","r":33,"a":"https://www.hisnmuslim.com/audio/ar/69.mp3"},{"t":"بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾، بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾،بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ بَعْدَ كُلِّ صَلاَةٍ.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/70.mp3"},{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ عَقِبَ كلِّ صَلاَةٍ.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/71.mp3"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.","r":10,"a":"https://www.hisnmuslim.com/audio/ar/72.mp3"},{"t":"((اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً)) بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ.","r":1,"a":"https://www.hisnmuslim.com/audio/ar/73.mp3"}]},{"id":34,"title":"دعاء الهم والحزن","items":[{"t":"((اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُــــلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/120.mp3"},{"t":"((اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/121.mp3"}]},{"id":35,"title":"دعاء الكرب","items":[{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/122.mp3"},{"t":"((اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/123.mp3"},{"t":"((لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/124.mp3"},{"t":"((اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/125.mp3"}]},{"id":96,"title":"دعاء السفر","items":[{"t":"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ ((اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ))، وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: ((آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ)).","r":1,"a":"https://www.hisnmuslim.com/audio/ar/207.mp3"}]}];
+
+const RECITERS = [
+  {id:'afasy',        name:'مشاري راشد العفاسي',            v:7,  c:7},
+  {id:'basit',        name:'عبد الباسط عبد الصمد (مرتل)',    v:2,  c:2},
+  {id:'basit-mj',     name:'عبد الباسط عبد الصمد (مجوّد)',   v:1,  c:1},
+  {id:'sudais',       name:'عبد الرحمن السديس',              v:3,  c:3},
+  {id:'shuraym',      name:'سعود الشريم',                    v:10, c:10},
+  {id:'shatri',       name:'أبو بكر الشاطري',                v:4,  c:4},
+  {id:'rifai',        name:'هاني الرفاعي',                   v:5,  c:5},
+  {id:'husary',       name:'محمود خليل الحصري',              v:6,  c:6},
+  {id:'minshawi',     name:'محمد صديق المنشاوي (مرتل)',      v:9,  c:9},
+  {id:'husary-muallim',name:'محمود خليل الحصري (المعلّم)',   v:12, c:12}
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arNum(n){ return String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mmss(t){
+  if(!isFinite(t) || t < 0) return '٠:٠٠';
+  const m = Math.floor(t/60), s = Math.floor(t%60);
+  return arNum(m) + ':' + (s < 10 ? '٠' : '') + arNum(s);
+}
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+
+/* diacritics-insensitive normalisation for search */
+const DIA = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\uFEFF]/;
+function mapChar(ch){
+  const c = ch.charCodeAt(0);
+  if(c === 0x622 || c === 0x623 || c === 0x625 || c === 0x671 || c === 0x627) return 'ا';
+  if(c === 0x649 || c === 0x64A || c === 0x626) return 'ي';
+  if(c === 0x624) return 'و';
+  if(c === 0x629) return 'ه';
+  if(c >= 0x621 && c <= 0x64A) return ch;
+  if(c >= 48 && c <= 57) return ch;
+  if(c >= 65 && c <= 90) return ch.toLowerCase();
+  if(c >= 97 && c <= 122) return ch;
+  return ' ';
+}
+function normWithMap(s){
+  let out = '', map = [];
+  for(let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if(DIA.test(ch)) continue;
+    const c = mapChar(ch);
+    if(c === ' ' && (out === '' || out.endsWith(' '))) continue;
+    out += c; map.push(i);
+  }
+  while(out.endsWith(' ')) { out = out.slice(0,-1); map.pop(); }
+  return {n: out, map: map};
+}
+function normalize(s){ return normWithMap(s).n; }
+function highlightRanges(orig, ranges){
+  if(!ranges.length) return esc(orig);
+  let html = '', pos = 0;
+  ranges.sort((a,b) => a[0]-b[0]);
+  for(const [a,b] of ranges){
+    if(a < pos) continue;
+    html += esc(orig.slice(pos, a)) + '<mark>' + esc(orig.slice(a, b)) + '</mark>';
+    pos = b;
+  }
+  return html + esc(orig.slice(pos));
+}
+
+/* ---------- state ---------- */
+const state = {
+  chapter: 1,
+  verses: [],
+  reciter: Math.min(+store('mq.reciter') || 0, RECITERS.length - 1),
+  mode: store('mq.mode') === 'ayah' ? 'ayah' : 'surah',
+  size: +store('mq.size') || 30,
+  curAyah: 0,
+  view: 'mushaf',
+  ayahAudio: {},
+  chapterAudio: {},
+  searchIndex: null,
+  searchBusy: false,
+  azkarTab: 0,
+  loadingSurah: 0
+};
+let BISMILLAH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
+/* ---------- data fetch ---------- */
+async function fetchJSON(url){
+  const r = await fetch(url, {mode:'cors'});
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function fetchSurahText(n){
+  try{
+    const j = await fetchJSON(API + '/quran/verses/uthmani?chapter_number=' + n);
+    if(!j.verses || !j.verses.length) throw new Error('empty');
+    return j.verses.map(v => {
+      const k = String(v.verse_key).split(':');
+      return {n: +k[1], text: String(v.text_uthmani).trim()};
+    });
+  }catch(e){
+    const j = await fetchJSON('https://api.alquran.cloud/v1/surah/' + n + '/quran-uthmani');
+    let ayahs = j.data.ayahs.map(a => ({n: a.numberInSurah, text: a.text.replace(/^\uFEFF/, '').trim()}));
+    if(n !== 1 && n !== 9 && ayahs.length){
+      const nm = normWithMap(ayahs[0].text);
+      const bis = normalize(BISMILLAH);
+      if(bis && nm.n.indexOf(bis) === 0 && nm.m[bis.length] !== undefined){
+        ayahs[0].text = ayahs[0].text.slice(nm.m[bis.length]).trim();
+      }
+    }
+    return ayahs;
+  }
+}
+let bismillahReal = false;
+async function ensureBismillah(){
+  if(bismillahReal) return BISMILLAH;
+  try{
+    const j = await fetchJSON(API + '/quran/verses/uthmani?chapter_number=1');
+    if(j.verses && j.verses[0]){ BISMILLAH = String(j.verses[0].text_uthmani).trim(); bismillahReal = true; }
+  }catch(e){}
+  const el = $('.bismillah'); if(el) el.textContent = BISMILLAH;
+  return BISMILLAH;
+}
+
+/* ---------- sidebar ---------- */
+function renderSidebar(){
+  const ul = $('#surahList');
+  ul.innerHTML = CHAPTERS.map(c => {
+    const meta = (c[3] === 'M' ? 'مكية' : 'مدنية') + ' · ' + arNum(c[2]) + ' آية';
+    return '<li><button class="surah-item" data-ch="' + c[0] + '">' +
+      '<span class="num"><b>' + arNum(c[0]) + '</b></span>' +
+      '<span><span class="nm">' + esc(c[1]) + '</span><br><span class="mt">' + meta + '</span></span>' +
+      '<span class="mt" style="color:#d4af37;opacity:.5">' + (c[4] ? '◆' : '') + '</span></button></li>';
+  }).join('');
+  ul.addEventListener('click', e => {
+    const b = e.target.closest('.surah-item');
+    if(!b) return;
+    closeDrawer();
+    location.hash = '#/surah/' + b.dataset.ch;
+  });
+  $('#surahFilter').addEventListener('input', e => {
+    const q = normalize(e.target.value);
+    $$('.surah-item', ul).forEach(b => {
+      const ch = CHAPTERS[+b.dataset.ch - 1];
+      const hit = !q || normalize(ch[1]).indexOf(q) > -1 || String(ch[0]) === q || arNum(ch[0]) === e.target.value.trim();
+      b.parentNode.style.display = hit ? '' : 'none';
+    });
+  });
+}
+function markSidebar(){
+  $$('.surah-item').forEach(b => b.classList.toggle('active', +b.dataset.ch === state.chapter));
+}
+
+/* ---------- drawer (mobile) ---------- */
+function openDrawer(){ $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); }
+function closeDrawer(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
+$('#burger').addEventListener('click', openDrawer);
+$('#scrim').addEventListener('click', closeDrawer);
+
+/* ---------- views ---------- */
+function setNav(name){
+  $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+}
+function setView(name){ state.view = name; setNav(name); }
+
+function mushafSkeleton(ch){
+  return '<article class="mushaf-card panel"><div class="mushaf-head"><h1>سورة ' + esc(ch[1]) + '</h1>' +
+    '<div class="sub"><span>' + (ch[3] === 'M' ? 'مكية' : 'مدنية') + '</span><span>' + arNum(ch[2]) + ' آية</span></div></div>' +
+    '<div class="loading"><div class="spinner"></div><span>جارٍ تحميل السورة…</span></div></article>';
+}
+function mushafHTML(ch){
+  const tools =
+    '<div class="tools">' +
+      '<button class="tbtn" id="playSurahBtn" type="button">▶ استمع للسورة</button>' +
+      '<button class="tbtn" id="playAyahModeBtn" type="button">آية بآية</button>' +
+      '<button class="tbtn" id="fontMinus" type="button" aria-label="تصغير الخط">أ−</button>' +
+      '<button class="tbtn" id="fontPlus" type="button" aria-label="تكبير الخط">أ+</button>' +
+    '</div>';
+  const bis = ch[4] ? '<div class="bismillah">' + esc(BISMILLAH) + '</div>' : '';
+  const body = state.verses.map(v =>
+    '<span class="ayah" data-n="' + v.n + '" title="اضغط لسماع الآية">' + esc(v.text) +
+    '<span class="badge">' + arNum(v.n) + '</span></span>'
+  ).join(' ');
+  return '<article class="mushaf-card panel" data-ch="' + ch[0] + '">' +
+    '<div class="mushaf-head"><h1>سورة ' + esc(ch[1]) + '</h1>' +
+      '<div class="sub"><span>' + (ch[3] === 'M' ? 'مكية' : 'مدنية') + '</span>' +
+      '<span>' + arNum(ch[2]) + ' آية</span><span>ترتيبها ' + arNum(ch[0]) + '</span></div>' +
+      tools + '</div>' + bis +
+    '<div class="mushaf-text" id="mushafText">' + body + '</div>' +
+    '<div class="mushaf-foot"><span>الرسم العثماني — المصدر: Quran.com API</span>' +
+      '<span>اضغط على أي آية لسماعها</span></div></article>';
+}
+
+async function openSurah(n, ayah){
+  const ch = CHAPTERS[n - 1];
+  if(!ch){ location.hash = '#/surah/1'; return; }
+  setView('mushaf');
+  if(state.chapter === n && state.verses.length){
+    if(!$('#mushafText')){ $('#view').innerHTML = mushafHTML(ch); bindMushaf(); }
+    markSidebar(); updatePlayerTitle();
+    if(ayah) scrollToAyah(ayah, true);
+    return;
+  }
+  const token = ++state.loadingSurah;
+  state.chapter = n; state.verses = []; state.curAyah = 0;
+  $('#view').innerHTML = mushafSkeleton(ch);
+  markSidebar();
+  document.title = 'سورة ' + ch[1] + ' | المصحف والتلاوات';
+  ensureBismillah();
+  let verses;
+  try{
+    verses = await fetchSurahText(n);
+  }catch(e){
+    if(token !== state.loadingSurah) return;
+    $('#view').innerHTML = '<div class="err">تعذّر تحميل السورة من مصدر النص. تحقق من الاتصال ثم أعد المحاولة.' +
+      '<br><button class="tbtn" style="margin-top:12px" onclick="location.reload()">إعادة المحاولة</button></div>';
+    return;
+  }
+  if(token !== state.loadingSurah) return;
+  state.verses = verses;
+  $('#view').innerHTML = mushafHTML(ch);
+  if(n === 1 && verses[0]){ BISMILLAH = verses[0].text; bismillahReal = true; const b = $('.bismillah'); if(b) b.textContent = BISMILLAH; }
+  bindMushaf();
+  updatePlayerTitle();
+  if(ayah) setTimeout(() => scrollToAyah(ayah, true), 60);
+  else window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function bindMushaf(){
+  const box = $('#mushafText');
+  if(!box) return;
+  box.addEventListener('click', e => {
+    const a = e.target.closest('.ayah');
+    if(!a) return;
+    setMode('ayah');
+    playAyah(+a.dataset.n);
+  });
+  const ps = $('#playSurahBtn'); if(ps) ps.addEventListener('click', () => { setMode('surah'); play(); });
+  const pa = $('#playAyahModeBtn'); if(pa) pa.addEventListener('click', () => { setMode('ayah'); play(); });
+  const mi = $('#fontMinus'); if(mi) mi.addEventListener('click', () => setFontSize(state.size - 2));
+  const pl = $('#fontPlus'); if(pl) pl.addEventListener('click', () => setFontSize(state.size + 2));
+}
+function setFontSize(px){
+  state.size = Math.max(20, Math.min(52, px));
+  document.documentElement.style.setProperty('--fs', state.size + 'px');
+  store('mq.size', state.size);
+}
+function scrollToAyah(n, flash){
+  const el = $('.ayah[data-n="' + n + '"]');
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  if(flash){
+    $$('.ayah.cur').forEach(x => x.classList.remove('cur'));
+    el.classList.add('cur');
+    setTimeout(() => { if(state.curAyah !== n) el.classList.remove('cur'); }, 2600);
+  }
+}
+function highlightAyah(n){
+  $$('.ayah.cur').forEach(x => x.classList.remove('cur'));
+  const el = $('.ayah[data-n="' + n + '"]');
+  if(el){ el.classList.add('cur'); el.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+
+/* ---------- audio ---------- */
+const audio = new Audio();
+audio.preload = 'metadata';
+let prefetchEl = null;
+let playing = false;
+
+function currentReciter(){ return RECITERS[state.reciter] || RECITERS[0]; }
+function absUrl(u){
+  if(!u) return '';
+  if(u.indexOf('//') === 0) return 'https:' + u;
+  if(/^https?:/i.test(u)) return u;
+  return 'https://verses.quran.com/' + u;
+}
+async function ensureChapterAudio(){
+  const rec = currentReciter(), key = rec.id + ':' + state.chapter;
+  if(state.chapterAudio[key]) return state.chapterAudio[key];
+  const j = await fetchJSON(API + '/chapter_recitations/' + rec.c + '/' + state.chapter);
+  const url = j.audio_file && j.audio_file.audio_url;
+  if(!url) throw new Error('no chapter audio');
+  state.chapterAudio[key] = absUrl(url);
+  return state.chapterAudio[key];
+}
+async function ensureAyahAudio(){
+  const rec = currentReciter(), key = rec.id + ':' + state.chapter;
+  if(state.ayahAudio[key]) return state.ayahAudio[key];
+  const j = await fetchJSON(API + '/recitations/' + rec.v + '/by_chapter/' + state.chapter + '?per_page=300');
+  const map = {};
+  (j.audio_files || []).forEach(f => {
+    const a = +String(f.verse_key).split(':')[1];
+    if(a) map[a] = absUrl(f.url);
+  });
+  if(!Object.keys(map).length) throw new Error('no verse audio');
+  state.ayahAudio[key] = map;
+  return map;
+}
+function setPlayIcon(mode){
+  const b = $('#playBtn');
+  if(mode === 'pause') b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  else if(mode === 'loading') b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 5.2z"/></svg>';
+  else b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+}
+function setPlaying(v){
+  playing = !!v;
+  setPlayIcon(playing ? 'pause' : 'play');
+}
+function stopAudio(){
+  try{ audio.pause(); }catch(e){}
+  audio.removeAttribute('src'); audio.dataset.src = ''; audio.load();
+  setPlaying(false);
+  $('#pFill').style.width = '0%';
+}
+async function play(){
+  if(state.view !== 'mushaf'){ toast('افتح سورة أولًا'); return; }
+  if(!state.verses.length){ toast('جارٍ تحميل السورة…'); return; }
+  if(state.mode === 'surah'){
+    setPlayIcon('loading');
+    try{
+      const url = await ensureChapterAudio();
+      if(audio.dataset.src !== url){ audio.src = url; audio.dataset.src = url; }
+      await audio.play(); setPlaying(true);
+    }catch(e){
+      setPlaying(false);
+      toast('تعذّر تشغيل السورة كاملة عند هذا القارئ. جرّب «آية بآية» أو قارئًا آخر.');
+    }
+  } else {
+    await playAyah(state.curAyah || 1);
+  }
+}
+function togglePlay(){ if(playing){ audio.pause(); setPlaying(false); } else { play(); } }
+
+async function playAyah(n){
+  const total = state.verses.length;
+  if(!total) return;
+  n = Math.max(1, Math.min(total, n || 1));
+  try{
+    const map = await ensureAyahAudio();
+    const url = map[n];
+    if(!url){ toast('لا توجد تلاوة لهذه الآية عند هذا القارئ.'); return; }
+    state.curAyah = n;
+    audio.src = url; audio.dataset.src = url;
+    await audio.play();
+    setPlaying(true);
+    highlightAyah(n);
+    updatePosition();
+    if(map[n + 1]){
+      if(!prefetchEl) prefetchEl = new Audio();
+      prefetchEl.preload = 'auto';
+      prefetchEl.src = map[n + 1];
+    }
+  }catch(e){
+    setPlaying(false);
+    toast('تعذّر تشغيل التلاوة. جرّب قارئًا آخر أو أعد المحاولة.');
+  }
+}
+function setMode(m){
+  if(m !== 'surah' && m !== 'ayah') return;
+  const changed = state.mode !== m;
+  state.mode = m; store('mq.mode', m);
+  syncModeUI();
+  if(changed) stopAudio();
+  updatePosition();
+}
+function syncModeUI(){
+  $$('#modeSeg button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+  const showSkip = state.mode === 'ayah';
+  $('#prevBtn').style.display = showSkip ? '' : 'none';
+  $('#nextBtn').style.display = showSkip ? '' : 'none';
+}
+function updatePosition(){
+  const total = state.verses.length || 1;
+  if(state.mode === 'ayah'){
+    $('#pFill').style.width = (state.curAyah ? Math.round(state.curAyah / total * 100) : 0) + '%';
+    $('#pCur').textContent = state.curAyah ? 'الآية ' + arNum(state.curAyah) : 'آية بآية';
+    $('#pPos').textContent = 'من ' + arNum(total);
+  }else{
+    const d = audio.duration, c = audio.currentTime;
+    $('#pFill').style.width = (d ? Math.round(c / d * 100) : 0) + '%';
+    $('#pCur').textContent = mmss(c);
+    $('#pPos').textContent = d ? mmss(d) : '—';
+  }
+}
+function updatePlayerTitle(){
+  const ch = CHAPTERS[state.chapter - 1];
+  $('#pTitle').textContent = ch ? 'سورة ' + ch[1] : 'اختر سورة للاستماع';
+  $('#pReciter').textContent = currentReciter().name;
+  updatePosition();
+}
+function buildReciterSelect(){
+  const sel = $('#reciterSel');
+  sel.innerHTML = RECITERS.map((r, i) => '<option value="' + i + '">' + esc(r.name) + '</option>').join('');
+  sel.value = String(state.reciter);
+}
+audio.addEventListener('timeupdate', updatePosition);
+audio.addEventListener('loadedmetadata', updatePosition);
+audio.addEventListener('ended', () => {
+  if(state.mode === 'ayah' && state.curAyah < state.verses.length){ playAyah(state.curAyah + 1); }
+  else { setPlaying(false); updatePosition(); }
+});
+audio.addEventListener('error', () => {
+  if(audio.dataset.src) { setPlaying(false); }
+});
+
+function bindPlayer(){
+  $('#playBtn').addEventListener('click', togglePlay);
+  $('#prevBtn').addEventListener('click', () => { if(state.mode === 'ayah') playAyah(state.curAyah - 1); });
+  $('#nextBtn').addEventListener('click', () => { if(state.mode === 'ayah') playAyah(state.curAyah + 1); });
+  $$('#modeSeg button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); play(); }));
+  $('#reciterSel').addEventListener('change', e => {
+    const wasPlaying = playing;
+    state.reciter = +e.target.value; store('mq.reciter', state.reciter);
+    stopAudio(); updatePlayerTitle();
+    if(wasPlaying) play();
+  });
+  $('#pBar').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, 1 - (e.clientX - r.left) / r.width));
+    if(audio.duration) audio.currentTime = ratio * audio.duration;
+  });
+}
+
+/* ---------- search ---------- */
+async function loadIndex(){
+  if(state.searchIndex) return state.searchIndex;
+  const meta = $('#searchMeta');
+  try{
+    const j = await fetchJSON(API + '/quran/verses/uthmani');
+    const idx = [];
+    for(const v of j.verses){
+      const nm = normWithMap(String(v.text_uthmani));
+      idx.push({k: String(v.verse_key), t: String(v.text_uthmani).trim(), n: nm.n, m: nm.map});
+    }
+    state.searchIndex = idx;
+    if(meta) meta.textContent = 'فهرس البحث جاهز — ' + arNum(idx.length) + ' آية. اكتب كلمة أو أكثر.';
+    return idx;
+  }catch(e){
+    if(meta) meta.textContent = 'تعذّر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.';
+    throw e;
+  }
+}
+function renderSearch(){
+  $('#view').innerHTML =
+    '<div class="page-head"><h1>البحث في القرآن</h1>' +
+    '<p>اكتب كلمة أو جزءًا منها (بدون تشكيل) — النتائج تظهر بالسورة ورقم الآية.</p></div>' +
+    '<div class="panel" style="padding:18px">' +
+      '<div class="search-box"><input id="q" type="search" placeholder="مثال: الرحمن، الصبر، إن الله مع" autocomplete="off" aria-label="كلمة البحث">' +
+      '<button id="qBtn" type="button">ابحث</button></div>' +
+      '<p class="search-meta" id="searchMeta">جارٍ تحميل فهرس البحث (مرة واحدة فقط)…</p>' +
+      '<div class="results" id="results"></div>' +
+    '</div>';
+  const input = $('#q');
+  const run = () => doSearch(input.value);
+  $('#qBtn').addEventListener('click', run);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') run(); });
+  let t = null;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 320); });
+  loadIndex().then(() => { input.focus(); }).catch(() => {});
+}
+function doSearch(q){
+  const box = $('#results'), meta = $('#searchMeta');
+  if(!box) return;
+  const nq = normalize(q || '');
+  if(nq.length < 2){ box.innerHTML = ''; if(state.searchIndex) meta.textContent = 'اكتب حرفين على الأقل.'; return; }
+  if(!state.searchIndex){ meta.textContent = 'جارٍ تحميل فهرس البحث…'; return; }
+  const words = nq.split(' ').filter(Boolean);
+  const hits = [];
+  let total = 0;
+  for(const v of state.searchIndex){
+    let ok = true;
+    for(const w of words){ if(v.n.indexOf(w) === -1){ ok = false; break; } }
+    if(!ok) continue;
+    total++;
+    if(hits.length < 120){
+      const ranges = [];
+      for(const w of words){
+        let from = 0, p;
+        while((p = v.n.indexOf(w, from)) > -1){
+          const a = v.m[p], b = v.m[p + w.length - 1];
+          if(a !== undefined && b !== undefined) ranges.push([a, b + 1]);
+          from = p + w.length;
+        }
+      }
+      hits.push({k: v.k, html: highlightRanges(v.t, ranges)});
+    }
+  }
+  meta.textContent = total ? ('نتائج: ' + arNum(total) + (total > hits.length ? ' — تظهر أول ' + arNum(hits.length) : '')) : 'لا توجد نتائج مطابقة.';
+  box.innerHTML = hits.map(h => {
+    const parts = h.k.split(':'), ch = CHAPTERS[+parts[0] - 1];
+    return '<button class="result" data-ch="' + parts[0] + '" data-ay="' + parts[1] + '">' +
+      '<span class="rk"><span class="skey">' + esc(ch ? ch[1] : parts[0]) + ' · ' + arNum(parts[1]) + '</span>' +
+      '<span>' + arNum(parts[0]) + ':' + arNum(parts[1]) + '</span></span>' +
+      '<span class="rt">' + h.html + '</span></button>';
+  }).join('') || '<div class="empty">لا توجد نتائج.</div>';
+  $$('.result', box).forEach(b => b.addEventListener('click', () => {
+    location.hash = '#/surah/' + b.dataset.ch + '/' + b.dataset.ay;
+  }));
+}
+
+/* ---------- reciters page ---------- */
+function renderReciters(){
+  setView('reciters');
+  $('#view').innerHTML =
+    '<div class="page-head"><h1>القراء</h1><p>اختر القارئ ثم استمع للسورة كاملة أو آية بآية.</p></div>' +
+    '<div class="reciter-grid">' + RECITERS.map((r, i) =>
+      '<button class="reciter-card' + (i === state.reciter ? ' sel' : '') + '" data-i="' + i + '">' +
+        '<span class="av">' + esc(r.name.trim().charAt(0)) + '</span>' +
+        '<span><span class="rc-n">' + esc(r.name) + '</span><br><span class="rc-s">سورة كاملة وآية بآية</span></span>' +
+      '</button>').join('') + '</div>';
+  $$('.reciter-card').forEach(b => b.addEventListener('click', () => {
+    state.reciter = +b.dataset.i; store('mq.reciter', state.reciter);
+    $('#reciterSel').value = String(state.reciter);
+    setMode('surah');
+    toast('تم اختيار ' + currentReciter().name);
+    location.hash = '#/surah/1';
+  }));
+}
+
+/* ---------- azkar page ---------- */
+const azkarAudio = new Audio();
+function renderAzkar(){
+  setView('azkar');
+  try{ azkarAudio.pause(); }catch(e){}
+  const cats = AZKAR;
+  if(!cats.length){ $('#view').innerHTML = '<div class="empty">لا توجد أذكار.</div>'; return; }
+  const t = Math.min(state.azkarTab, cats.length - 1);
+  $('#view').innerHTML =
+    '<div class="page-head"><h1>أذكار</h1><p>من كتاب «حصن المسلم» — اختر الباب.</p></div>' +
+    '<div class="tabs">' + cats.map((c, i) => '<button class="tab' + (i === t ? ' active' : '') + '" data-i="' + i + '">' + esc(c.title) + '</button>').join('') + '</div>' +
+    '<div id="azkarBody">' + cats[t].items.map((it, j) =>
+      '<div class="dhikr"><p>' + esc(it.t) + '</p><div class="dh-foot">' +
+        (it.r > 1 ? '<span class="pill">تُقال ' + arNum(it.r) + ' مرات</span>' : '') +
+        (it.a ? '<button class="mini" data-a="' + j + '" type="button">▶ استماع</button>' : '') +
+      '</div></div>').join('') + '</div>';
+  $$('.tab').forEach(b => b.addEventListener('click', () => { state.azkarTab = +b.dataset.i; renderAzkar(); }));
+  const dz = azkarAudio;
+  $$('.mini').forEach(b => b.addEventListener('click', () => {
+    const it = cats[t].items[+b.dataset.a];
+    if(!it || !it.a) return;
+    if(dz.src === it.a && !dz.paused){ dz.pause(); b.textContent = '▶ استماع'; return; }
+    dz.src = it.a;
+    dz.play().then(() => { b.textContent = '⏸ إيقاف'; }).catch(() => toast('تعذّر تشغيل الصوت.'));
+    dz.onended = () => { b.textContent = '▶ استماع'; };
+  }));
+}
+
+/* ---------- router / init ---------- */
+function route(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const p = raw.split('/').filter(Boolean);
+  closeDrawer();
+  if(p[0] === 'search'){ setView('search'); renderSearch(); window.scrollTo(0,0); return; }
+  if(p[0] === 'reciters'){ renderReciters(); window.scrollTo(0,0); return; }
+  if(p[0] === 'azkar'){ renderAzkar(); window.scrollTo(0,0); return; }
+  const n = Math.max(1, Math.min(114, +(p[1] || 1) || 1));
+  const a = p[2] ? Math.max(1, +p[2] || 1) : 0;
+  if(state.chapter !== n && (playing || state.verses.length)) stopAudio();
+  openSurah(n, a);
+}
+function init(){
+  document.documentElement.style.setProperty('--fs', state.size + 'px');
+  renderSidebar();
+  buildReciterSelect();
+  syncModeUI();
+  bindPlayer();
+  setPlayIcon('play');
+  window.addEventListener('hashchange', route);
+  if(!location.hash) history.replaceState(null, '', '#/surah/1');
+  route();
+}
+init();
+</script>
+</body>
+</html>
