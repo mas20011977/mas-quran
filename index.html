@@ -794,23 +794,33 @@ function bindPlayer(){
 }
 
 /* ---------- search ---------- */
+function loadQuranFile(){
+  if(window.QURAN) return Promise.resolve(window.QURAN);
+  if(window.__qLoad) return window.__qLoad;
+  window.__qLoad = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = 'quran-text.js';
+    sc.async = true;
+    sc.onload = () => (window.QURAN ? resolve(window.QURAN) : reject(new Error('empty')));
+    sc.onerror = () => reject(new Error('load failed'));
+    document.head.appendChild(sc);
+  });
+  return window.__qLoad;
+}
 async function loadIndex(){
   if(state.searchIndex) return state.searchIndex;
   const meta = $('#searchMeta');
-  try{
-    const j = await fetchJSON(API + '/quran/verses/uthmani');
-    const idx = [];
-    for(const v of j.verses){
-      const nm = normWithMap(String(v.text_uthmani));
-      idx.push({k: String(v.verse_key), t: String(v.text_uthmani).trim(), n: nm.n, m: nm.map});
-    }
-    state.searchIndex = idx;
-    if(meta) meta.textContent = 'فهرس البحث جاهز — ' + arNum(idx.length) + ' آية. اكتب كلمة أو أكثر.';
-    return idx;
-  }catch(e){
-    if(meta) meta.textContent = 'تعذّر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.';
-    throw e;
-  }
+  const data = await loadQuranFile();
+  const idx = [];
+  data.forEach((surah, i) => {
+    surah.forEach((text, j) => {
+      const nm = normWithMap(text);
+      idx.push({k: (i + 1) + ':' + (j + 1), t: text, n: nm.n, m: nm.map});
+    });
+  });
+  state.searchIndex = idx;
+  if(meta) meta.textContent = 'فهرس البحث جاهز — ' + arNum(idx.length) + ' آية. اكتب كلمة أو أكثر.';
+  return idx;
 }
 function renderSearch(){
   $('#view').innerHTML =
@@ -819,7 +829,7 @@ function renderSearch(){
     '<div class="panel" style="padding:18px">' +
       '<div class="search-box"><input id="q" type="search" placeholder="مثال: الرحمن، الصبر، إن الله مع" autocomplete="off" aria-label="كلمة البحث">' +
       '<button id="qBtn" type="button">ابحث</button></div>' +
-      '<p class="search-meta" id="searchMeta">جارٍ تحميل فهرس البحث (مرة واحدة فقط)…</p>' +
+      '<p class="search-meta" id="searchMeta">جارٍ تجهيز فهرس البحث (مرة واحدة فقط)…</p>' +
       '<div class="results" id="results"></div>' +
     '</div>';
   const input = $('#q');
@@ -828,7 +838,13 @@ function renderSearch(){
   input.addEventListener('keydown', e => { if(e.key === 'Enter') run(); });
   let t = null;
   input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 320); });
-  loadIndex().then(() => { input.focus(); }).catch(() => {});
+  loadIndex().then(() => {
+    if(input.value.trim().length > 1) doSearch(input.value);
+    input.focus();
+  }).catch(() => {
+    const m = $('#searchMeta');
+    if(m) m.textContent = 'تعذّر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.';
+  });
 }
 function doSearch(q){
   const box = $('#results'), meta = $('#searchMeta');
@@ -922,9 +938,9 @@ function route(){
   const raw = location.hash.replace(/^#\/?/, '');
   const p = raw.split('/').filter(Boolean);
   closeDrawer();
-  if(p[0] === 'search'){ setView('search'); renderSearch(); window.scrollTo(0,0); return; }
-  if(p[0] === 'reciters'){ renderReciters(); window.scrollTo(0,0); return; }
-  if(p[0] === 'azkar'){ renderAzkar(); window.scrollTo(0,0); return; }
+  if(p[0] === 'search'){ setView('search'); renderSearch(); document.title = 'البحث في القرآن | المصحف والتلاوات'; window.scrollTo(0,0); return; }
+  if(p[0] === 'reciters'){ renderReciters(); document.title = 'القراء | المصحف والتلاوات'; window.scrollTo(0,0); return; }
+  if(p[0] === 'azkar'){ renderAzkar(); document.title = 'أذكار | المصحف والتلاوات'; window.scrollTo(0,0); return; }
   const n = Math.max(1, Math.min(114, +(p[1] || 1) || 1));
   const a = p[2] ? Math.max(1, +p[2] || 1) : 0;
   if(state.chapter !== n && (playing || state.verses.length)) stopAudio();
