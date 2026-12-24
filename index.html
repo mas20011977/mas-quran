@@ -815,7 +815,12 @@ async function loadIndex(){
   data.forEach((surah, i) => {
     surah.forEach((text, j) => {
       const nm = normWithMap(text);
-      idx.push({k: (i + 1) + ':' + (j + 1), t: text, n: nm.n, m: nm.map});
+      let n2 = '', m2 = [];
+      for(let x = 0; x < nm.n.length; x++){
+        if(nm.n[x] === 'ا') continue;
+        n2 += nm.n[x]; m2.push(nm.map[x]);
+      }
+      idx.push({k: (i + 1) + ':' + (j + 1), t: text, n: nm.n, m: nm.map, n2: n2, m2: m2});
     });
   });
   state.searchIndex = idx;
@@ -846,26 +851,22 @@ function renderSearch(){
     if(m) m.textContent = 'تعذّر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.';
   });
 }
-function doSearch(q){
-  const box = $('#results'), meta = $('#searchMeta');
-  if(!box) return;
-  const nq = normalize(q || '');
-  if(nq.length < 2){ box.innerHTML = ''; if(state.searchIndex) meta.textContent = 'اكتب حرفين على الأقل.'; return; }
-  if(!state.searchIndex){ meta.textContent = 'جارٍ تحميل فهرس البحث…'; return; }
-  const words = nq.split(' ').filter(Boolean);
+function searchPass(words, loose){
   const hits = [];
   let total = 0;
   for(const v of state.searchIndex){
+    const n = loose ? v.n2 : v.n;
+    const mp = loose ? v.m2 : v.m;
     let ok = true;
-    for(const w of words){ if(v.n.indexOf(w) === -1){ ok = false; break; } }
+    for(const w of words){ if(n.indexOf(w) === -1){ ok = false; break; } }
     if(!ok) continue;
     total++;
     if(hits.length < 120){
       const ranges = [];
       for(const w of words){
         let from = 0, p;
-        while((p = v.n.indexOf(w, from)) > -1){
-          const a = v.m[p], b = v.m[p + w.length - 1];
+        while((p = n.indexOf(w, from)) > -1){
+          const a = mp[p], b = mp[p + w.length - 1];
           if(a !== undefined && b !== undefined) ranges.push([a, b + 1]);
           from = p + w.length;
         }
@@ -873,7 +874,28 @@ function doSearch(q){
       hits.push({k: v.k, html: highlightRanges(v.t, ranges)});
     }
   }
-  meta.textContent = total ? ('نتائج: ' + arNum(total) + (total > hits.length ? ' — تظهر أول ' + arNum(hits.length) : '')) : 'لا توجد نتائج مطابقة.';
+  return {hits: hits, total: total};
+}
+function doSearch(q){
+  const box = $('#results'), meta = $('#searchMeta');
+  if(!box) return;
+  const nq = normalize(q || '');
+  if(nq.length < 2){ box.innerHTML = ''; if(state.searchIndex) meta.textContent = 'اكتب حرفين على الأقل.'; return; }
+  if(!state.searchIndex){ meta.textContent = 'جارٍ تجهيز فهرس البحث…'; return; }
+  const words = nq.split(' ').filter(Boolean);
+  let pass = searchPass(words, false);
+  let loose = false;
+  if(!pass.total && nq.length >= 3){
+    const w2 = words.map(w => w.split('ا').join('')).filter(Boolean);
+    if(w2.length){
+      const p2 = searchPass(w2, true);
+      if(p2.total){ pass = p2; loose = true; }
+    }
+  }
+  const hits = pass.hits, total = pass.total;
+  meta.textContent = total
+    ? ((loose ? 'نتائج قريبة (باختلاف الرسم): ' : 'نتائج: ') + arNum(total) + (total > hits.length ? ' — تظهر أول ' + arNum(hits.length) : ''))
+    : 'لا توجد نتائج مطابقة.';
   box.innerHTML = hits.map(h => {
     const parts = h.k.split(':'), ch = CHAPTERS[+parts[0] - 1];
     return '<button class="result" data-ch="' + parts[0] + '" data-ay="' + parts[1] + '">' +
