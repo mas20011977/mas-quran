@@ -863,7 +863,8 @@ function searchPass(words, loose){
     total++;
     if(hits.length < 120){
       const ranges = [];
-      for(const w of words){
+      const hl = words.slice().sort((x, y) => y.length - x.length).slice(0, 1);
+      for(const w of hl){
         let from = 0, p;
         while((p = n.indexOf(w, from)) > -1){
           const a = mp[p], b = mp[p + w.length - 1];
