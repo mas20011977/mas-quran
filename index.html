@@ -886,7 +886,7 @@ function doSearch(q){
   let pass = searchPass(words, false);
   let loose = false;
   if(!pass.total && nq.length >= 3){
-    const w2 = words.map(w => w.split('ا').join('')).filter(Boolean);
+    const w2 = words.map(w => w.split('ا').join('')).filter(w => w.length >= 2);
     if(w2.length){
       const p2 = searchPass(w2, true);
       if(p2.total){ pass = p2; loose = true; }
